@@ -45,7 +45,10 @@ services:
       - key: NODE_VERSION
         value: 22
       - key: NEXT_PUBLIC_API_BASE
-        sync: false
+        fromService:
+          type: web
+          name: forexpilot-api
+          property: url
       - key: NEXT_PUBLIC_API_KEY
         sync: false
 

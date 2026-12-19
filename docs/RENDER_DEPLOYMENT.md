@@ -76,7 +76,7 @@ Include `http://localhost:3000` and `http://127.0.0.1:3000` in `CORS_ALLOW_ORIGI
 
 | Key | Value |
 |---|---|
-| `NEXT_PUBLIC_API_BASE` | Your backend URL, e.g. `https://forexpilot-api.onrender.com` |
+| `NEXT_PUBLIC_API_BASE` | Set automatically from `forexpilot-api` via `fromService` |
 | `NEXT_PUBLIC_API_KEY` | Same value as backend `API_KEY` |
 
 `NEXT_PUBLIC_API_KEY` is browser-visible by design. Use a demo-only key and never use `ADMIN_API_KEY` here.
@@ -85,10 +85,20 @@ Include `http://localhost:3000` and `http://127.0.0.1:3000` in `CORS_ALLOW_ORIGI
 
 ## 3. Verify deployment
 
+The Blueprint was deployed in workspace **ForexPilot** with these live URLs:
+
+| Service | URL |
+|---|---|
+| Backend API | `https://forexpilot-api-ml2o.onrender.com` |
+| Dashboard | `https://forexpilot-dashboard.onrender.com` |
+
+Render adds a suffix to service URLs when the plain name is already taken. `render.yaml` uses
+`fromService` so `NEXT_PUBLIC_API_BASE` always follows the real backend URL automatically.
+
 After Render finishes deploying:
 
 ```text
-GET https://forexpilot-api.onrender.com/health
+GET https://forexpilot-api-ml2o.onrender.com/health
 ```
 
 Expected:
