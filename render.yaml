@@ -48,7 +48,7 @@ services:
         fromService:
           type: web
           name: forexpilot-api
-          property: url
+          envVarKey: RENDER_EXTERNAL_URL
       - key: NEXT_PUBLIC_API_KEY
         sync: false
 
